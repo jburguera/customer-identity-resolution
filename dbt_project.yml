@@ -1,0 +1,15 @@
+name: ciclos_identity
+version: "0.1.0"
+config-version: 2
+profile: ciclos_identity
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Keep everything local: no anonymous usage stats sent to dbt Labs
+flags:
+  send_anonymous_usage_stats: false

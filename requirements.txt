@@ -1,0 +1,5 @@
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+Faker==40.69.0
+pytest==9.2.0

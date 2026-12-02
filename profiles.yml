@@ -1,0 +1,7 @@
+ciclos_identity:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: build/ciclos.duckdb
+      threads: 4
