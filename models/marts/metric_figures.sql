@@ -58,6 +58,13 @@ figures as (
     union all select 'sales_webshop', count(*) filter (where source_system = 'webshop') from {{ ref('fct_sales') }}
     union all select 'sales_pos', count(*) filter (where source_system = 'pos') from {{ ref('fct_sales') }}
     union all select 'sales_without_person', count(*) filter (where person_id is null) from {{ ref('fct_sales') }}
+    -- B5: hits against the ground truth (computed in models/eval, the only place that reads it)
+    union all select 'true_persons', true_persons from {{ ref('eval_pair_metrics') }}
+    union all select 'eval_true_pairs', true_pairs from {{ ref('eval_pair_metrics') }}
+    union all select 'eval_predicted_pairs', predicted_pairs from {{ ref('eval_pair_metrics') }}
+    union all select 'eval_tp', tp from {{ ref('eval_pair_metrics') }}
+    union all select 'eval_fp', fp from {{ ref('eval_pair_metrics') }}
+    union all select 'eval_fn', fn from {{ ref('eval_pair_metrics') }}
 )
 
 select

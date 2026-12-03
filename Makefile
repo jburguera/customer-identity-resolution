@@ -1,11 +1,12 @@
-.PHONY: setup clean data test-gen build
+.PHONY: setup clean data test-gen build stability results all
 
 PYTHON := .venv/bin/python
 SEED := 20261202
 DBT := .venv/bin/dbt
 DBT_ARGS := --profiles-dir . --project-dir .
 # Snapshot to build: the latest folder in data/raw unless given (make build SNAPSHOT=2026-05-31)
-SNAPSHOT ?= $(lastword $(sort $(notdir $(wildcard data/raw/*))))
+SNAPSHOTS = $(sort $(notdir $(wildcard data/raw/*)))
+SNAPSHOT ?= $(lastword $(SNAPSHOTS))
 
 # Create a local virtualenv and install pinned dependencies
 setup:
@@ -26,6 +27,28 @@ test-gen:
 build:
 	mkdir -p build
 	$(DBT) build $(DBT_ARGS) --vars '{snapshot_date: "$(SNAPSHOT)"}'
+
+# Build the first and the last snapshot and check that person ids stay stable between them
+stability: $(DBT)
+	$(MAKE) build SNAPSHOT=$(firstword $(SNAPSHOTS))
+	$(PYTHON) scripts/keep_snapshot.py $(firstword $(SNAPSHOTS))
+	$(MAKE) build SNAPSHOT=$(lastword $(SNAPSHOTS))
+	$(PYTHON) scripts/keep_snapshot.py $(lastword $(SNAPSHOTS))
+	$(PYTHON) scripts/stability.py
+
+# Write docs/results.md (and the results block of both READMEs) from build/results.duckdb
+results:
+	$(PYTHON) scripts/write_results.py
+
+# Everything from scratch: data, both snapshots, stability and the results page
+all: $(DBT)
+	$(MAKE) data
+	$(MAKE) stability
+	$(MAKE) results
+
+# Set up the virtualenv only when it is missing (for example after make clean)
+$(DBT):
+	$(MAKE) setup
 
 # Remove the virtualenv and every generated build artifact
 clean:

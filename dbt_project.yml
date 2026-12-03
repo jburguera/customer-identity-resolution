@@ -26,6 +26,8 @@ models:
       +materialized: table
     marts:
       +materialized: table
+    eval:
+      +materialized: table
 
 # Ids and documents stay text: 00000000T or C000123 must keep their leading zeros
 seeds:

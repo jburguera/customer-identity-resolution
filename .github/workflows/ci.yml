@@ -1,0 +1,22 @@
+# Rebuild everything from scratch on every push and pull request:
+# synthetic data, both snapshots, the stability check and docs/results.md.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Set up the environment
+        run: make setup
+      - name: Build everything
+        run: make all
+      - name: Generated files match the committed ones
+        run: git diff --exit-code -- data docs README.md README.en.md

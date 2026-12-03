@@ -61,3 +61,15 @@ snapshot_date,metric,expected
 2026-06-07,sales_webshop,9300
 2026-06-07,sales_pos,7250
 2026-06-07,sales_without_person,1580
+2026-05-31,true_persons,2490
+2026-05-31,eval_true_pairs,1110
+2026-05-31,eval_predicted_pairs,1055
+2026-05-31,eval_tp,1050
+2026-05-31,eval_fp,5
+2026-05-31,eval_fn,60
+2026-06-07,true_persons,2640
+2026-06-07,eval_true_pairs,1190
+2026-06-07,eval_predicted_pairs,1180
+2026-06-07,eval_tp,1180
+2026-06-07,eval_fp,0
+2026-06-07,eval_fn,10

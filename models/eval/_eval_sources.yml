@@ -1,0 +1,10 @@
+version: 2
+
+# Ground truth written by the generator. Only models/eval may read it (a pytest checks it).
+sources:
+  - name: truth
+    description: Which real person each account belongs to, one folder per snapshot (data/truth/<snapshot>/).
+    meta:
+      external_location: "read_csv('data/truth/*/{name}.csv', filename=true, all_varchar=true)"
+    tables:
+      - name: account_truth

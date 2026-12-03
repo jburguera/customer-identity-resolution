@@ -7,7 +7,7 @@
   date '{{ value }}'
 {%- endmacro %}
 
-{# Snapshot folder of a file read with filename=true: data/raw/<snapshot>/x.csv #}
-{% macro snapshot_from_filename(filename_column='filename') -%}
-  cast(regexp_extract({{ filename_column }}, 'raw/([^/]+)/', 1) as date)
+{# Snapshot folder of a file read with filename=true: data/<folder>/<snapshot>/x.csv #}
+{% macro snapshot_from_filename(filename_column='filename', folder='raw') -%}
+  cast(regexp_extract({{ filename_column }}, '{{ folder }}/([^/]+)/', 1) as date)
 {%- endmacro %}

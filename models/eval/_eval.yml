@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: eval_account_truth
+    description: Ground truth of the snapshot, person accounts only.
+    columns:
+      - name: account_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('bridge_account_person')
+                field: account_key
+      - name: true_person_id
+        data_tests: [not_null]
+
+  - name: eval_pairs
+    description: Pairs of person accounts that are real, predicted or both.
+    data_tests:
+      - unique:
+          column_name: "account_key_a || '|' || account_key_b"
+    columns:
+      - name: is_true_pair
+        data_tests: [not_null]
+      - name: is_predicted_pair
+        data_tests: [not_null]
+
+  - name: eval_pair_metrics
+    description: True, predicted, right and wrong pairs, with precision and recall. One row.
+    columns:
+      - name: snapshot_date
+        data_tests: [unique, not_null]
+
+  - name: eval_by_scenario
+    description: Real and found pairs per scenario of the true person.
+    columns:
+      - name: scenario
+        data_tests: [unique, not_null]
+
+  - name: eval_false_merges
+    description: Pairs joined into one person that are really two people.
+    columns:
+      - name: pair_key
+        data_tests: [unique, not_null]
