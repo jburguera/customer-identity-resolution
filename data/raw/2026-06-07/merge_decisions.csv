@@ -1,0 +1,121 @@
+a_source,a_account_id,b_source,b_account_id,decision,decided_by,decided_at,note
+pos,562,erp,C000482,keep_apart,revisor_01,2026-06-01 06:07:12,"Mismo nombre y código postal, personas distintas"
+webshop,488,pos,516,keep_apart,revisor_03,2026-06-01 06:42:04,Padre e hijo con el mismo nombre y correo
+webshop,934,pos,242,keep_apart,revisor_03,2026-06-01 08:15:34,Personas distintas que comparten correo
+pos,75,erp,C000264,merge,revisor_01,2026-06-01 09:26:15,Misma persona confirmada por la tienda
+pos,956,erp,C000521,keep_apart,revisor_03,2026-06-01 09:59:21,"Mismo nombre y código postal, personas distintas"
+webshop,167,pos,620,keep_apart,revisor_01,2026-06-01 10:43:10,Personas distintas que comparten correo
+pos,1162,erp,C000188,merge,revisor_01,2026-06-01 10:56:58,Misma persona confirmada por la tienda
+webshop,200,pos,844,keep_apart,revisor_01,2026-06-01 12:09:34,Personas distintas que comparten correo
+pos,1236,erp,C000604,merge,revisor_01,2026-06-01 12:38:57,Misma persona confirmada por la tienda
+webshop,132,pos,439,keep_apart,revisor_03,2026-06-01 13:05:18,Padre e hijo con el mismo nombre y correo
+pos,959,erp,C000210,merge,revisor_01,2026-06-01 13:40:36,Misma persona confirmada por la tienda
+pos,1244,erp,C000354,merge,revisor_01,2026-06-01 14:07:18,Misma persona confirmada por la tienda
+webshop,1298,pos,1286,keep_apart,revisor_01,2026-06-01 16:07:25,Personas distintas que comparten correo
+webshop,1247,pos,821,keep_apart,revisor_02,2026-06-01 18:09:21,Personas distintas que comparten correo
+pos,342,pos,1298,keep_apart,revisor_01,2026-06-01 20:05:36,Personas distintas que comparten teléfono
+webshop,1161,pos,296,keep_apart,revisor_02,2026-06-01 20:50:20,Personas distintas que comparten correo
+pos,654,erp,C000467,merge,revisor_02,2026-06-01 21:39:41,Misma persona confirmada por la tienda
+webshop,633,pos,465,keep_apart,revisor_01,2026-06-01 22:19:47,Personas distintas que comparten correo
+pos,76,pos,191,keep_apart,revisor_03,2026-06-02 00:00:08,Personas distintas que comparten teléfono
+webshop,8,pos,300,keep_apart,revisor_01,2026-06-02 01:07:34,Padre e hijo con el mismo nombre y correo
+pos,615,pos,95,keep_apart,revisor_02,2026-06-02 01:32:35,Personas distintas que comparten teléfono
+pos,873,erp,C000012,merge,revisor_03,2026-06-02 01:34:48,Misma persona confirmada por la tienda
+webshop,65,pos,387,keep_apart,revisor_03,2026-06-02 03:17:01,Personas distintas que comparten correo
+pos,1314,erp,C000171,merge,revisor_02,2026-06-02 04:37:26,Misma persona confirmada por la tienda
+webshop,511,pos,153,keep_apart,revisor_03,2026-06-02 08:20:23,Personas distintas que comparten correo
+webshop,1333,pos,83,keep_apart,revisor_01,2026-06-02 08:38:29,Personas distintas que comparten correo
+pos,221,erp,C000715,merge,revisor_02,2026-06-02 13:01:34,Misma persona confirmada por la tienda
+pos,1281,pos,365,keep_apart,revisor_03,2026-06-02 15:26:27,Personas distintas que comparten teléfono
+pos,205,erp,C000812,keep_apart,revisor_01,2026-06-02 18:14:33,"Mismo nombre y código postal, personas distintas"
+webshop,1171,pos,299,keep_apart,revisor_02,2026-06-02 23:37:46,Personas distintas que comparten correo
+pos,252,erp,C000310,merge,revisor_02,2026-06-03 01:58:15,Misma persona confirmada por la tienda
+pos,594,erp,C000776,merge,revisor_02,2026-06-03 02:17:11,Misma persona confirmada por la tienda
+pos,749,pos,461,keep_apart,revisor_02,2026-06-03 07:51:48,Personas distintas que comparten teléfono
+pos,307,erp,C000164,keep_apart,revisor_02,2026-06-03 11:03:58,"Mismo nombre y código postal, personas distintas"
+pos,30,erp,C000236,merge,revisor_03,2026-06-03 13:02:52,Misma persona confirmada por la tienda
+webshop,1368,pos,392,keep_apart,revisor_01,2026-06-03 13:52:50,Personas distintas que comparten correo
+webshop,805,pos,740,keep_apart,revisor_03,2026-06-03 18:29:22,Personas distintas que comparten correo
+pos,1079,erp,C000133,merge,revisor_02,2026-06-03 18:40:14,Misma persona confirmada por la tienda
+pos,176,erp,C000033,keep_apart,revisor_02,2026-06-03 19:45:49,"Mismo nombre y código postal, personas distintas"
+pos,1209,erp,C000792,merge,revisor_03,2026-06-03 20:33:36,Misma persona confirmada por la tienda
+pos,899,pos,1313,keep_apart,revisor_02,2026-06-03 21:00:35,Personas distintas que comparten teléfono
+webshop,373,pos,670,keep_apart,revisor_03,2026-06-03 21:28:39,Personas distintas que comparten correo
+pos,442,pos,630,keep_apart,revisor_02,2026-06-03 22:10:13,Personas distintas que comparten teléfono
+pos,1084,erp,C000087,keep_apart,revisor_03,2026-06-03 22:37:03,"Mismo nombre y código postal, personas distintas"
+pos,1284,erp,C000784,merge,revisor_03,2026-06-04 00:52:59,Misma persona confirmada por la tienda
+pos,160,erp,C000566,merge,revisor_01,2026-06-04 02:37:54,Misma persona confirmada por la tienda
+pos,258,erp,C000202,keep_apart,revisor_01,2026-06-04 03:39:27,"Mismo nombre y código postal, personas distintas"
+pos,1006,erp,C000721,keep_apart,revisor_01,2026-06-04 04:08:43,"Mismo nombre y código postal, personas distintas"
+pos,1008,erp,C000323,keep_apart,revisor_01,2026-06-04 06:31:30,"Mismo nombre y código postal, personas distintas"
+webshop,987,pos,463,keep_apart,revisor_03,2026-06-04 06:59:39,Personas distintas que comparten correo
+pos,64,erp,C000207,merge,revisor_03,2026-06-04 07:10:01,Misma persona confirmada por la tienda
+pos,120,erp,C000101,keep_apart,revisor_02,2026-06-04 09:45:18,"Mismo nombre y código postal, personas distintas"
+pos,359,pos,928,keep_apart,revisor_01,2026-06-04 10:42:00,Personas distintas que comparten teléfono
+pos,415,erp,C000630,keep_apart,revisor_02,2026-06-04 12:13:21,"Mismo nombre y código postal, personas distintas"
+webshop,661,pos,38,keep_apart,revisor_02,2026-06-04 13:20:21,Padre e hijo con el mismo nombre y correo
+pos,450,pos,641,keep_apart,revisor_01,2026-06-04 13:31:12,Personas distintas que comparten teléfono
+pos,433,erp,C000001,merge,revisor_02,2026-06-04 13:51:05,Misma persona confirmada por la tienda
+webshop,180,pos,1027,keep_apart,revisor_03,2026-06-04 14:36:20,Personas distintas que comparten correo
+pos,825,erp,C000583,keep_apart,revisor_01,2026-06-04 16:38:38,"Mismo nombre y código postal, personas distintas"
+pos,618,erp,C000767,merge,revisor_03,2026-06-04 17:13:58,Misma persona confirmada por la tienda
+webshop,134,pos,137,keep_apart,revisor_03,2026-06-04 17:42:29,Personas distintas que comparten correo
+webshop,566,pos,202,keep_apart,revisor_02,2026-06-04 20:04:57,Personas distintas que comparten correo
+webshop,49,pos,700,keep_apart,revisor_03,2026-06-04 21:48:23,Personas distintas que comparten correo
+webshop,1150,pos,684,keep_apart,revisor_02,2026-06-04 22:11:49,Padre e hijo con el mismo nombre y correo
+webshop,1382,pos,5,keep_apart,revisor_01,2026-06-04 23:48:48,Personas distintas que comparten correo
+pos,251,erp,C000653,merge,revisor_03,2026-06-05 00:37:42,Misma persona confirmada por la tienda
+pos,919,pos,163,keep_apart,revisor_03,2026-06-05 00:59:26,Personas distintas que comparten teléfono
+pos,1117,pos,645,keep_apart,revisor_01,2026-06-05 01:52:38,Personas distintas que comparten teléfono
+pos,501,erp,C000526,keep_apart,revisor_01,2026-06-05 04:20:39,"Mismo nombre y código postal, personas distintas"
+pos,372,erp,C000582,keep_apart,revisor_01,2026-06-05 04:42:58,"Mismo nombre y código postal, personas distintas"
+pos,1287,erp,C000186,merge,revisor_02,2026-06-05 06:52:01,Misma persona confirmada por la tienda
+pos,2,erp,C000750,merge,revisor_03,2026-06-05 06:55:46,Misma persona confirmada por la tienda
+pos,233,erp,C000057,merge,revisor_01,2026-06-05 08:33:40,Misma persona confirmada por la tienda
+pos,110,erp,C000447,keep_apart,revisor_02,2026-06-05 17:35:29,"Mismo nombre y código postal, personas distintas"
+pos,1133,erp,C000317,merge,revisor_03,2026-06-05 18:03:27,Misma persona confirmada por la tienda
+pos,80,erp,C000227,merge,revisor_03,2026-06-05 19:53:09,Misma persona confirmada por la tienda
+pos,546,erp,C000695,keep_apart,revisor_02,2026-06-05 20:20:25,"Mismo nombre y código postal, personas distintas"
+webshop,949,pos,962,keep_apart,revisor_01,2026-06-05 21:30:38,Personas distintas que comparten correo
+pos,521,pos,518,keep_apart,revisor_02,2026-06-05 22:24:37,Personas distintas que comparten teléfono
+webshop,1406,pos,1242,keep_apart,revisor_01,2026-06-06 00:22:43,Personas distintas que comparten correo
+pos,933,erp,C000472,keep_apart,revisor_01,2026-06-06 02:23:48,"Mismo nombre y código postal, personas distintas"
+pos,324,erp,C000641,keep_apart,revisor_03,2026-06-06 04:08:24,"Mismo nombre y código postal, personas distintas"
+pos,799,erp,C000703,keep_apart,revisor_02,2026-06-06 05:18:06,"Mismo nombre y código postal, personas distintas"
+pos,1325,erp,C000161,keep_apart,revisor_02,2026-06-06 06:28:36,"Mismo nombre y código postal, personas distintas"
+pos,1265,erp,C000258,merge,revisor_02,2026-06-06 07:46:09,Misma persona confirmada por la tienda
+webshop,384,pos,790,keep_apart,revisor_01,2026-06-06 07:56:40,Personas distintas que comparten correo
+pos,108,erp,C000245,merge,revisor_02,2026-06-06 09:09:20,Misma persona confirmada por la tienda
+pos,1347,pos,888,keep_apart,revisor_01,2026-06-06 11:02:08,Personas distintas que comparten teléfono
+pos,1151,erp,C000589,merge,revisor_02,2026-06-06 11:03:12,Misma persona confirmada por la tienda
+pos,54,erp,C000123,merge,revisor_03,2026-06-06 12:16:54,Misma persona confirmada por la tienda
+pos,568,erp,C000423,merge,revisor_01,2026-06-06 13:28:28,Misma persona confirmada por la tienda
+pos,1288,erp,C000689,merge,revisor_02,2026-06-06 14:23:47,Misma persona confirmada por la tienda
+pos,453,erp,C000157,keep_apart,revisor_01,2026-06-06 17:28:39,"Mismo nombre y código postal, personas distintas"
+pos,170,erp,C000799,keep_apart,revisor_02,2026-06-06 18:41:06,"Mismo nombre y código postal, personas distintas"
+pos,1108,erp,C000476,merge,revisor_01,2026-06-06 20:01:32,Misma persona confirmada por la tienda
+webshop,650,pos,1078,keep_apart,revisor_03,2026-06-06 20:45:36,Personas distintas que comparten correo
+webshop,496,pos,807,keep_apart,revisor_02,2026-06-06 21:36:21,Personas distintas que comparten correo
+webshop,475,pos,1148,keep_apart,revisor_03,2026-06-06 23:09:13,Personas distintas que comparten correo
+webshop,113,pos,1022,keep_apart,revisor_02,2026-06-07 00:10:40,Personas distintas que comparten correo
+pos,148,erp,C000409,merge,revisor_01,2026-06-07 00:42:03,Misma persona confirmada por la tienda
+pos,440,pos,769,keep_apart,revisor_02,2026-06-07 01:44:07,Personas distintas que comparten teléfono
+pos,736,erp,C000563,keep_apart,revisor_02,2026-06-07 03:51:07,"Mismo nombre y código postal, personas distintas"
+pos,79,erp,C000598,keep_apart,revisor_01,2026-06-07 03:54:56,"Mismo nombre y código postal, personas distintas"
+pos,970,erp,C000200,merge,revisor_02,2026-06-07 04:20:25,Misma persona confirmada por la tienda
+pos,72,erp,C000590,keep_apart,revisor_01,2026-06-07 05:10:01,"Mismo nombre y código postal, personas distintas"
+pos,1301,erp,C000292,keep_apart,revisor_03,2026-06-07 05:35:11,"Mismo nombre y código postal, personas distintas"
+pos,921,erp,C000532,keep_apart,revisor_01,2026-06-07 09:24:00,"Mismo nombre y código postal, personas distintas"
+webshop,1358,pos,1054,keep_apart,revisor_03,2026-06-07 11:41:44,Personas distintas que comparten correo
+pos,647,erp,C000251,merge,revisor_02,2026-06-07 12:33:33,Misma persona confirmada por la tienda
+pos,763,erp,C000272,keep_apart,revisor_02,2026-06-07 13:20:15,"Mismo nombre y código postal, personas distintas"
+pos,623,erp,C000036,merge,revisor_03,2026-06-07 13:43:12,Misma persona confirmada por la tienda
+pos,687,erp,C000509,merge,revisor_03,2026-06-07 14:06:35,Misma persona confirmada por la tienda
+webshop,10,pos,295,keep_apart,revisor_01,2026-06-07 15:25:12,Personas distintas que comparten correo
+pos,1250,pos,441,keep_apart,revisor_02,2026-06-07 15:40:59,Personas distintas que comparten teléfono
+pos,248,erp,C000458,keep_apart,revisor_02,2026-06-07 18:25:47,"Mismo nombre y código postal, personas distintas"
+webshop,92,pos,783,keep_apart,revisor_03,2026-06-07 18:54:20,Personas distintas que comparten correo
+pos,479,erp,C000460,keep_apart,revisor_02,2026-06-07 19:50:06,"Mismo nombre y código postal, personas distintas"
+pos,759,erp,C000635,merge,revisor_02,2026-06-07 21:54:47,Misma persona confirmada por la tienda
+pos,235,erp,C000739,merge,revisor_03,2026-06-07 22:57:13,Misma persona confirmada por la tienda
+pos,449,erp,C000501,merge,revisor_02,2026-06-07 23:18:41,Misma persona confirmada por la tienda
