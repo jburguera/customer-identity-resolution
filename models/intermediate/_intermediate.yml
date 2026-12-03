@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_account_snapshots
+    description: Accounts of the three systems in one shape, normalized, one row per account and snapshot.
+    data_tests:
+      - unique:
+          column_name: "snapshot_date || '|' || account_key"
+  - name: int_accounts
+    description: Accounts in the snapshot being built, flagged as organization, excluded or person.
+    columns:
+      - name: account_key
+        data_tests: [unique, not_null]
+      - name: source_system
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["webshop", "pos", "erp"]
+  - name: int_account_value_history
+    description: Every normalized email, phone and document seen per person account (SPEC 6.5).
+    data_tests:
+      - unique:
+          column_name: "account_key || '|' || kind || '|' || value"
+    columns:
+      - name: account_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_accounts')
+                field: account_key
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["email", "phone", "doc"]

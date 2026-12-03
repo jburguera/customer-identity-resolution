@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_webshop_accounts
+    description: Webshop accounts, one row per account and snapshot up to snapshot_date.
+    data_tests:
+      - unique:
+          column_name: "snapshot_date || ':' || account_id"
+  - name: stg_pos_customers
+    description: Store customers, one row per customer and snapshot up to snapshot_date.
+    data_tests:
+      - unique:
+          column_name: "snapshot_date || ':' || account_id"
+  - name: stg_erp_contacts
+    description: Billing contacts, one row per contact and snapshot up to snapshot_date.
+    data_tests:
+      - unique:
+          column_name: "snapshot_date || ':' || account_id"
+    columns:
+      - name: contact_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["person", "company"]

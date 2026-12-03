@@ -13,3 +13,35 @@ clean-targets: ["target", "dbt_packages"]
 # Keep everything local: no anonymous usage stats sent to dbt Labs
 flags:
   send_anonymous_usage_stats: false
+
+# Every model reads the snapshot given here (make build SNAPSHOT=YYYY-MM-DD)
+vars:
+  snapshot_date: null
+
+models:
+  ciclos_identity:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+# Ids and documents stay text: 00000000T or C000123 must keep their leading zeros
+seeds:
+  ciclos_identity:
+    email_provider_rules:
+      +column_types:
+        domain: varchar
+        ignore_dots: boolean
+        strip_plus_suffix: boolean
+    placeholder_values:
+      +column_types:
+        value: varchar
+    excluded_accounts:
+      +column_types:
+        account_id: varchar
+    expected_figures:
+      +column_types:
+        snapshot_date: date
+        expected: bigint

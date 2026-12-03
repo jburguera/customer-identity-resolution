@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dq_placeholder_values
+    description: Values discarded for matching, how many person accounts use them and whether they come from the list or the frequency guard.
+    data_tests:
+      - unique:
+          column_name: "kind || '|' || value"
+    columns:
+      - name: kind
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["email", "phone", "doc"]
+      - name: value
+        data_tests: [not_null]
+      - name: detected_by
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["list", "frequency"]
+
+  - name: dq_invalid_documents
+    description: Person accounts with a filled-in document that fails validation.
+    columns:
+      - name: account_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_accounts')
+                field: account_key
+      - name: problem
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["wrong_format", "wrong_check_letter"]
+
+  - name: dim_organization
+    description: Company contacts from the billing system, kept out of people.
+    columns:
+      - name: organization_key
+        data_tests: [unique, not_null]
+
+  - name: metric_figures
+    description: Real figures of the snapshot just built, compared with expected_figures.
+    columns:
+      - name: metric
+        data_tests: [unique, not_null]
