@@ -49,3 +49,15 @@ models:
     columns:
       - name: metric
         data_tests: [unique, not_null]
+
+  - name: review_queue
+    description: Pairs waiting for a person, with the reason and both accounts' data side by side.
+    columns:
+      - name: pair_key
+        data_tests: [unique, not_null]
+      - name: reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["doc_conflict", "W1_shared_email", "W2_shared_phone", "W4_shared_doc", "W3_same_name_postal"]

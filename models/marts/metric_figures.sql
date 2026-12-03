@@ -35,6 +35,20 @@ figures as (
         group by account_key
         having count(*) >= 2
     )
+    -- B3: auto pairs before decisions, decisions read, and pending review pairs
+    union all select 'pairs_auto_total', count(*) filter (where pair_class = 'auto') from {{ ref('int_candidate_pairs') }}
+    union all select 'pairs_auto_r1_doc', count(*) filter (where rule_label = 'R1_doc') from {{ ref('int_candidate_pairs') }}
+    union all select 'pairs_auto_r2_email', count(*) filter (where rule_label = 'R2_email') from {{ ref('int_candidate_pairs') }}
+    union all select 'pairs_auto_r3_phone', count(*) filter (where rule_label = 'R3_phone') from {{ ref('int_candidate_pairs') }}
+    union all select 'decisions_total', count(*) from {{ ref('stg_merge_decisions') }}
+    union all select 'decisions_keep_apart', count(*) filter (where decision = 'keep_apart') from {{ ref('stg_merge_decisions') }}
+    union all select 'decisions_merge', count(*) filter (where decision = 'merge') from {{ ref('stg_merge_decisions') }}
+    union all select 'review_queue_pending', count(*) from {{ ref('review_queue') }}
+    union all select 'review_queue_w1_shared_email', count(*) filter (where reason = 'W1_shared_email') from {{ ref('review_queue') }}
+    union all select 'review_queue_w2_shared_phone', count(*) filter (where reason = 'W2_shared_phone') from {{ ref('review_queue') }}
+    union all select 'review_queue_w3_same_name_postal', count(*) filter (where reason = 'W3_same_name_postal') from {{ ref('review_queue') }}
+    union all select 'review_queue_w4_shared_doc', count(*) filter (where reason = 'W4_shared_doc') from {{ ref('review_queue') }}
+    union all select 'review_queue_doc_conflict', count(*) filter (where reason = 'doc_conflict') from {{ ref('review_queue') }}
 )
 
 select

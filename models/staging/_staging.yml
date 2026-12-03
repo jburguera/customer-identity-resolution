@@ -22,3 +22,15 @@ models:
           - accepted_values:
               arguments:
                 values: ["person", "company"]
+  - name: stg_merge_decisions
+    description: Reviewer decisions of the snapshot being built, each pair with the smaller account_key first.
+    columns:
+      - name: account_key_a
+        data_tests: [not_null]
+      - name: account_key_b
+        data_tests: [not_null]
+      - name: decision
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["merge", "keep_apart"]
