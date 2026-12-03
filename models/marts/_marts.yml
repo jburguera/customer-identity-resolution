@@ -61,3 +61,104 @@ models:
           - accepted_values:
               arguments:
                 values: ["doc_conflict", "W1_shared_email", "W2_shared_phone", "W4_shared_doc", "W3_same_name_postal"]
+
+  - name: bridge_account_person
+    description: The person each person account belongs to, with the group's anchor account.
+    columns:
+      - name: account_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_accounts')
+                field: account_key
+      - name: person_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_person')
+                field: person_id
+
+  - name: person_id_redirect
+    description: For every person account, the id it would have alone and the current one.
+    columns:
+      - name: account_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('bridge_account_person')
+                field: account_key
+      - name: issued_person_id
+        data_tests: [unique, not_null]
+      - name: current_person_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_person')
+                field: person_id
+
+  - name: identity_links
+    description: Effective links, why each exists, the shared value and whether a rule or a decision made it.
+    columns:
+      - name: pair_key
+        data_tests: [unique, not_null]
+      - name: person_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_person')
+                field: person_id
+      - name: link_origin
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["rule", "decision"]
+      - name: rule_label
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["R1_doc", "R2_email", "R3_phone", "doc_conflict", "W1_shared_email", "W2_shared_phone", "W4_shared_doc", "W3_same_name_postal", "manual_merge"]
+
+  - name: dim_person
+    description: One row per person, golden record with the source of each field (SPEC 6.9).
+    columns:
+      - name: person_id
+        data_tests: [unique, not_null]
+      - name: anchor_account_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('bridge_account_person')
+                field: account_key
+
+  - name: fct_sales
+    description: Webshop and store sales with their person, or none if anonymous or from an excluded account.
+    columns:
+      - name: sale_key
+        data_tests: [unique, not_null]
+      - name: person_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_person')
+                field: person_id
+      - name: source_system
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["webshop", "pos"]
+
+  - name: rpt_identity_impact
+    description: One row. Persons with several accounts, their share of revenue and how many of the top 100 had split sales.
+    columns:
+      - name: persons_total
+        data_tests: [not_null]

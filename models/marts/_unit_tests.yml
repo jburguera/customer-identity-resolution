@@ -1,0 +1,61 @@
+version: 2
+
+# Hand-written toy data for the "already in the same person" filter of SPEC 6.7,
+# which the synthetic snapshots never exercise. Story:
+#   webshop:1 -- email --> pos:1 -- doc --> erp:C1   (two auto links, a chain)
+#   webshop:1 and erp:C1 also share name and postal code -> a W3 review pair
+# That W3 pair must stay out of the queue: the chain already joins them.
+# pos:2 and pos:3 share a phone with incompatible names and are not linked: they stay in.
+
+unit_tests:
+  - name: account_groups_follow_chains
+    description: A-B and B-C put A, B and C in one group; D stays alone.
+    model: int_account_groups
+    given:
+      - input: ref('int_accounts')
+        rows:
+          - {account_key: "webshop:1", is_person: true}
+          - {account_key: "pos:1", is_person: true}
+          - {account_key: "erp:C1", is_person: true}
+          - {account_key: "pos:2", is_person: true}
+      - input: ref('int_effective_links')
+        rows:
+          - {account_key_a: "pos:1", account_key_b: "webshop:1"}
+          - {account_key_a: "erp:C1", account_key_b: "pos:1"}
+    expect:
+      rows:
+        - {account_key: "webshop:1", group_key: "erp:C1"}
+        - {account_key: "pos:1", group_key: "erp:C1"}
+        - {account_key: "erp:C1", group_key: "erp:C1"}
+        - {account_key: "pos:2", group_key: "pos:2"}
+
+  - name: review_queue_skips_pairs_joined_by_a_chain
+    description: The W3 pair erp:C1 / webshop:1 is already joined through pos:1, so only pos:2 / pos:3 is pending.
+    model: review_queue
+    given:
+      - input: ref('int_candidate_pairs')
+        rows:
+          - {pair_key: "pos:1|webshop:1", account_key_a: "pos:1", account_key_b: "webshop:1", pair_class: auto, rule_label: R2_email}
+          - {pair_key: "erp:C1|pos:1", account_key_a: "erp:C1", account_key_b: "pos:1", pair_class: auto, rule_label: R1_doc}
+          - {pair_key: "erp:C1|webshop:1", account_key_a: "erp:C1", account_key_b: "webshop:1", pair_class: review, rule_label: W3_same_name_postal}
+          - {pair_key: "pos:2|pos:3", account_key_a: "pos:2", account_key_b: "pos:3", pair_class: review, rule_label: W2_shared_phone}
+      - input: ref('int_accounts')
+        rows:
+          - {account_key: "webshop:1"}
+          - {account_key: "pos:1"}
+          - {account_key: "erp:C1"}
+          - {account_key: "pos:2"}
+          - {account_key: "pos:3"}
+      # the groups the chain above produces (proved by account_groups_follow_chains)
+      - input: ref('int_account_groups')
+        rows:
+          - {account_key: "webshop:1", group_key: "erp:C1"}
+          - {account_key: "pos:1", group_key: "erp:C1"}
+          - {account_key: "erp:C1", group_key: "erp:C1"}
+          - {account_key: "pos:2", group_key: "pos:2"}
+          - {account_key: "pos:3", group_key: "pos:3"}
+      - input: ref('int_pair_decisions')
+        rows: []
+    expect:
+      rows:
+        - {pair_key: "pos:2|pos:3", reason: W2_shared_phone}

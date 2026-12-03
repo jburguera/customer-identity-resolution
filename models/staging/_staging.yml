@@ -34,3 +34,23 @@ models:
           - accepted_values:
               arguments:
                 values: ["merge", "keep_apart"]
+  - name: stg_webshop_orders
+    description: Webshop orders of the snapshot being built.
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["completed", "refunded"]
+  - name: stg_pos_tickets
+    description: Store tickets of the snapshot being built; account_id is empty for anonymous sales.
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["sale", "repair"]

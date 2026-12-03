@@ -49,6 +49,15 @@ figures as (
     union all select 'review_queue_w3_same_name_postal', count(*) filter (where reason = 'W3_same_name_postal') from {{ ref('review_queue') }}
     union all select 'review_queue_w4_shared_doc', count(*) filter (where reason = 'W4_shared_doc') from {{ ref('review_queue') }}
     union all select 'review_queue_doc_conflict', count(*) filter (where reason = 'doc_conflict') from {{ ref('review_queue') }}
+    -- B4: persons, links and sales
+    union all select 'effective_links', count(*) from {{ ref('identity_links') }}
+    union all select 'persons_resolved', count(*) from {{ ref('dim_person') }}
+    union all select 'persons_multi_account', count(*) filter (where account_count >= 2) from {{ ref('dim_person') }}
+    union all select 'max_accounts_per_person', max(account_count) from {{ ref('dim_person') }}
+    union all select 'sales_total', count(*) from {{ ref('fct_sales') }}
+    union all select 'sales_webshop', count(*) filter (where source_system = 'webshop') from {{ ref('fct_sales') }}
+    union all select 'sales_pos', count(*) filter (where source_system = 'pos') from {{ ref('fct_sales') }}
+    union all select 'sales_without_person', count(*) filter (where person_id is null) from {{ ref('fct_sales') }}
 )
 
 select
