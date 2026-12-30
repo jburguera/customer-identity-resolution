@@ -1,7 +1,9 @@
 """Builds the synthetic world: persons, accounts per scenario, snapshot 2 changes.
 
-Scenario codes and counts follow SPEC sections 5.3 to 5.5. Every random choice
-goes through one seeded `random.Random` and one seeded Faker, and nothing
+Each scenario (S0 to S13) is one way in which accounts of the same person, or of
+different people, can look alike; E1 to E4 are what happens between snapshots.
+In the comments, F1 and F2 are the first and the second snapshot. Every random
+choice goes through one seeded `random.Random` and one seeded Faker, and nothing
 iterates over a set, so the same seed always gives the same output.
 """
 
@@ -32,7 +34,7 @@ F1_DATE, F2_DATE = "2026-05-31", "2026-06-07"
 F1_START, F1_END = datetime(2023, 1, 1), datetime(2026, 5, 31, 23, 59, 59)
 F2_START, F2_END = datetime(2026, 6, 1), datetime(2026, 6, 7, 23, 59, 59)
 
-# Share of accounts that carry each optional value (SPEC 5.2).
+# Share of accounts that carry each optional value.
 RATES = {
     "webshop": {"email": 1.0, "phone": 0.6, "postal": 0.7},
     "pos": {"phone": 0.85, "email": 0.4, "doc": 0.3, "postal": 0.6},
@@ -61,7 +63,7 @@ class Account:
     created_at: datetime
     fields: dict
     event: str = ""
-    special: str = ""  # tag of the special case applied (SPEC 5.4)
+    special: str = ""  # tag of the special case applied
     account_id: str = None
 
     @property
@@ -84,7 +86,7 @@ class Builder:
         self.rng = random.Random(seed)
         self.fake = Faker("es_ES")
         self.fake.seed_instance(seed)
-        # Normalised values already handed out, to avoid accidental repeats (SPEC 5.1).
+        # Normalised values already handed out, to avoid accidental repeats.
         self.used_emails, self.used_phones, self.used_docs = set(), set(), set()
         self.used_combos = set()  # (first given name, first surname, postal code)
         self.person_count = 0
@@ -155,7 +157,7 @@ class Builder:
                 return doc
 
     def malformed_doc(self) -> str:
-        """Wrong control letter, or one digit short (SPEC 5.4)."""
+        """Wrong control letter, or one digit short."""
         while True:
             number = 99_000_000 + self.rng.randrange(1_000_000)
             if self.rng.random() < 0.5:
@@ -175,7 +177,7 @@ class Builder:
     # ----------------------------------------------------------------- names
 
     def name(self, p: Person, variants=False, omit_second=False, structural=False):
-        """Return (first, last). Variants keep the name compatible (SPEC 5.3)."""
+        """Return (first, last). Variants keep the name compatible."""
         first, s1, s2 = p.first, p.surname1, p.surname2
         if structural:
             omit_second = omit_second or self.rng.random() < 0.3
@@ -277,13 +279,13 @@ def build(seed: int) -> World:
         accounts.extend(accs)
         return accs
 
-    # S0 · one account per person
+    # S0: one account per person
     s0 = {system: [] for system in ("webshop", "pos", "erp")}
     for system, n in (("webshop", 600), ("pos", 450), ("erp", 250)):
         for _ in range(n):
             s0[system] += add(b.account(system, b.new_person("S0")))
 
-    # S1 · same email, webshop + pos
+    # S1: same email, webshop + pos
     s1_webshop = []
     for _ in range(400):
         p = b.new_person("S1")
@@ -294,7 +296,7 @@ def build(seed: int) -> World:
         )
         s1_webshop.append(w)
 
-    # S2 · same mailbox written differently, webshop + erp
+    # S2: same mailbox written differently, webshop + erp
     for _ in range(200):
         p = b.new_person("S2")
         domain = PROVIDER_DOMAINS[0] if b.rng.random() < 0.5 else b.rng.choice(PERSON_DOMAINS[:2])
@@ -306,7 +308,7 @@ def build(seed: int) -> World:
                       email=b.email_variant(email, tricks)),
         )
 
-    # S3 · same valid document, pos + erp
+    # S3: same valid document, pos + erp
     for _ in range(150):
         p = b.new_person("S3")
         doc = b.person_doc(p)
@@ -315,7 +317,7 @@ def build(seed: int) -> World:
             b.account("erp", p, b.name(p, variants=True, structural=True), doc=doc),
         )
 
-    # S4 · same phone in two different formats, webshop + pos
+    # S4: same phone in two different formats, webshop + pos
     for _ in range(120):
         p = b.new_person("S4")
         digits = b.new_phone_digits()
@@ -326,7 +328,7 @@ def build(seed: int) -> World:
                       phone=format_phone(digits, style_b)),
         )
 
-    # S5 · chain: A-B share email, B-C share document, A-C nothing.
+    # S5: chain: A-B share email, B-C share document, A-C nothing.
     # A always drops the second surname so A and C never have the same full name.
     for _ in range(60):
         p = b.new_person("S5")
@@ -338,7 +340,7 @@ def build(seed: int) -> World:
             b.account("erp", p, b.name(p, variants=True), doc=doc),
         )
 
-    # S6 · two people share an email; first names start with different letters
+    # S6: two people share an email; first names start with different letters
     pairs["S6"] = []
     for _ in range(40):
         x = b.new_person("S6")
@@ -346,7 +348,7 @@ def build(seed: int) -> World:
         email = b.new_email(x)
         pairs["S6"].append(add(b.account("webshop", x, email=email), b.account("pos", y, email=email)))
 
-    # S6b · two people share a phone, both in pos
+    # S6b: two people share a phone, both in pos
     pairs["S6b"] = []
     for _ in range(20):
         x = b.new_person("S6b")
@@ -358,7 +360,7 @@ def build(seed: int) -> World:
             b.account("pos", y, phone=format_phone(digits, style_b)),
         ))
 
-    # S7 · two different people with the same full name and postal code
+    # S7: two different people with the same full name and postal code
     pairs["S7"] = []
     for _ in range(30):
         x = b.new_person("S7")
@@ -368,7 +370,7 @@ def build(seed: int) -> World:
             b.account("erp", y, postal=y.postal),
         ))
 
-    # S8 · same person, same full name and postal code, no contact value in common
+    # S8: same person, same full name and postal code, no contact value in common
     pairs["S8"] = []
     for _ in range(50):
         p = b.new_person("S8")
@@ -377,7 +379,7 @@ def build(seed: int) -> World:
             b.account("erp", p, postal=p.postal),
         ))
 
-    # S11 · duplicate invisible in F1: A has one surname and another postal code
+    # S11: duplicate invisible in F1: A has one surname and another postal code
     s11 = []
     for _ in range(10):
         p = b.new_person("S11")
@@ -387,7 +389,7 @@ def build(seed: int) -> World:
         )
         s11.append((p, a, e))
 
-    # S12 · father and son: same name and email, no document (wrong merge on purpose)
+    # S12: father and son: same name and email, no document (wrong merge on purpose)
     pairs["S12"] = []
     for _ in range(5):
         x = b.new_person("S12")
@@ -398,7 +400,7 @@ def build(seed: int) -> World:
             b.account("pos", y, email=email, doc=None),
         ))
 
-    # S13 · like S12 but both carry different valid documents
+    # S13: like S12 but both carry different valid documents
     for _ in range(5):
         x = b.new_person("S13")
         y = b.twin_person(x)
@@ -438,7 +440,7 @@ def build(seed: int) -> World:
         }))
     add(*tests)
 
-    # Special cases on S0 accounts, in groups that do not overlap (SPEC 5.4)
+    # Special cases on S0 accounts, in groups that do not overlap
     pos0 = b.rng.sample(s0["pos"], len(s0["pos"]))
     erp0 = b.rng.sample(s0["erp"], len(s0["erp"]))
     web0 = b.rng.sample(s0["webshop"], len(s0["webshop"]))
@@ -470,13 +472,13 @@ def build(seed: int) -> World:
     new_accounts = []
     f2 = (F2_START, F2_END)
 
-    # E1 · 80 webshop accounts change email (40 S0, 40 S1)
+    # E1: 80 webshop accounts change email (40 S0, 40 S1)
     for acc in web0_free[:40] + b.rng.sample(s1_webshop, 40):
         acc.fields["email"] = b.new_email(acc.person)
         acc.fields["updated_at"] = b.rand_dt(max(F2_START, acc.created_at), F2_END)
         acc.event = "E1"
 
-    # E3 · 60 S0 persons open a second account in another system
+    # E3: 60 S0 persons open a second account in another system
     for acc in web0_free[40:60]:  # share email; new account in pos
         new_accounts.append(b.account("pos", acc.person, b.name(acc.person, True, structural=True),
                                       email=acc.fields["email"], window=f2))
@@ -494,14 +496,14 @@ def build(seed: int) -> World:
     for acc in new_accounts:
         acc.event = "E3"
 
-    # E4 · bridge account in pos: email of A and document of B
+    # E4: bridge account in pos: email of A and document of B
     for p, a, e in s11:
         bridge = b.account("pos", p, b.name(p, variants=True), email=a.fields["email"],
                            doc=e.fields["doc_id"], window=f2)
         bridge.event = "E4"
         new_accounts.append(bridge)
 
-    # E2 · 150 brand-new persons with one account
+    # E2: 150 brand-new persons with one account
     for system, n in (("webshop", 70), ("pos", 50), ("erp", 30)):
         for _ in range(n):
             new_accounts.append(b.account(system, b.new_person("E2"), window=f2))
@@ -509,7 +511,7 @@ def build(seed: int) -> World:
     assign_ids(b, new_accounts, {s: sum(a.system == s for a in accounts) for s in RATES})
     world.f2_accounts = accounts + new_accounts
 
-    # Reviewer decisions, all correct, dated in the F2 week (SPEC 5.5)
+    # Reviewer decisions, all correct, dated in the F2 week
     chosen = (
         [(pair, "keep_apart", "Personas distintas que comparten correo") for pair in b.rng.sample(pairs["S6"], 30)]
         + [(pair, "keep_apart", "Personas distintas que comparten teléfono") for pair in b.rng.sample(pairs["S6b"], 15)]

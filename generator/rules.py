@@ -1,8 +1,8 @@
 """Value rules shared by the generator and its tests.
 
-The normalisation here mirrors the SPEC (section 6.2) so the generator can
-guarantee that values do not collide once normalised. The dbt project will
-implement the same rules in SQL; these Python versions never feed dbt.
+The normalisation here mirrors macros/normalize.sql so the generator can
+guarantee that values do not collide once normalised. dbt runs its own SQL
+version of the rules; these Python ones never feed it.
 """
 
 import re
@@ -79,7 +79,7 @@ def normalize_name(raw):
 
 
 def format_phone(digits: str, style: int) -> str:
-    """Write a 9-digit phone in one of the five raw styles of SPEC 5.1."""
+    """Write a 9-digit phone in one of the five raw styles the systems use."""
     a, b, c = digits[:3], digits[3:6], digits[6:]
     return (
         digits,

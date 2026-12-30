@@ -1,4 +1,4 @@
--- SPEC 8: every expected figure of this snapshot must match the real one exactly,
+-- Every expected figure of this snapshot must match the real one exactly,
 -- and every real figure must have an expected value.
 with expected as (
     select metric, expected

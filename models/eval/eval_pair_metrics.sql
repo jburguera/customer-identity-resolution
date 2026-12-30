@@ -1,4 +1,4 @@
--- SPEC 8: hits against the ground truth, counted in pairs of person accounts.
+-- Hits against the ground truth, counted in pairs of person accounts.
 -- Precision: of the pairs we joined, how many are right. Recall: of the real pairs, how many we found.
 with counts as (
     select

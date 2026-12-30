@@ -17,13 +17,25 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 STABILITY_LABELS = {
     "accounts_compared": "Cuentas de persona de la primera foto",
     "accounts_id_changed": "Cuentas con el identificador cambiado",
-    "changed_by_merge_decision": "· por una decisión `merge`",
-    "changed_by_new_bridging_account": "· por una cuenta nueva que une dos grupos",
-    "changed_by_keep_apart_decision": "· por una decisión `keep_apart`",
-    "changed_unexplained": "· sin explicar",
+    "changed_by_merge_decision": "De ellas, por una decisión `merge`",
+    "changed_by_new_bridging_account": "De ellas, por una cuenta nueva que une dos grupos",
+    "changed_by_keep_apart_decision": "De ellas, por una decisión `keep_apart`",
+    "changed_unexplained": "De ellas, sin explicar",
     "old_ids": "Identificadores emitidos en la primera foto",
-    "old_ids_resolving": "· que resuelven a uno vigente",
+    "old_ids_resolving": "De ellos, los que llevan a uno vigente",
     "accounts_changed_if_id_from_email": "Cuentas cuyo identificador habría cambiado si saliera del correo",
+}
+
+# What each scenario of the generator puts to the test (only those with real pairs)
+SCENARIO_LABELS = {
+    "S0": "Una sola cuenta en la primera foto; en la segunda, 60 personas abren otra",
+    "S1": "Mismo correo en la tienda online y en la física",
+    "S2": "Mismo correo escrito de otra forma, tienda online y facturación",
+    "S3": "Mismo documento, tienda física y facturación",
+    "S4": "Mismo teléfono en otro formato, tienda online y física",
+    "S5": "Cadena de tres cuentas: la 1 y la 2 comparten correo; la 2 y la 3, documento",
+    "S8": "Solo coinciden nombre y código postal: necesitan que una persona decida",
+    "S11": "Nada en común hasta que una tercera cuenta las conecta",
 }
 
 
@@ -115,13 +127,18 @@ def results_page(r):
         "según el generador, y unido si el proyecto les da el mismo identificador.\n\n"
         + table(head, accuracy),
         "## Pares por escenario\n\n"
-        + table(["Escenario", "F1 reales", "F1 encontrados", "F2 reales", "F2 encontrados"], r["scenarios"]),
+        + table(["Escenario", "Qué pasa", "Foto 1: reales", "Foto 1: encontrados",
+                 "Foto 2: reales", "Foto 2: encontrados"],
+                [(s, SCENARIO_LABELS[s], *n) for s, *n in r["scenarios"]])
+        + "\n\nLos demás escenarios son trampas: personas distintas que comparten correo (S6), teléfono (S6b), "
+          "nombre y código postal (S7) o nombre y correo (S12 y S13). No tienen pares reales, así que no salen "
+          "en la tabla. Las uniones falsas de la foto 1 son las de S12.",
         f"## Estabilidad del identificador de {f1} a {f2}\n\n"
         + table(["Cifra", "Valor"], [(STABILITY_LABELS[m], v) for m, v in r["stability"]]),
         "## Qué cambia en el negocio al unir cuentas\n\n" + table(head, impact),
         "## Todas las cifras comprobadas\n\n"
         "Cada cifra real se compara con la esperada en cada build; si una no cuadra, el build falla.\n\n"
-        + table(["Cifra", "F1 esperado", "F1 obtenido", "F2 esperado", "F2 obtenido", "Cuadra"], figures),
+        + table(["Cifra", "Foto 1: esperado", "Foto 1: obtenido", "Foto 2: esperado", "Foto 2: obtenido", "Cuadra"], figures),
     ]) + "\n"
 
 

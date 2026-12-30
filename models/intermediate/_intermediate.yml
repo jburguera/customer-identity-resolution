@@ -17,7 +17,7 @@ models:
               arguments:
                 values: ["webshop", "pos", "erp"]
   - name: int_account_value_history
-    description: Every normalized email, phone and document seen per person account (SPEC 6.5).
+    description: Every normalized email, phone and document seen per person account.
     data_tests:
       - unique:
           column_name: "account_key || '|' || kind || '|' || value"
@@ -35,7 +35,7 @@ models:
               arguments:
                 values: ["email", "phone", "doc"]
   - name: int_candidate_pairs
-    description: Candidate pairs of person accounts and their class and label (SPEC 6.6), before decisions.
+    description: Candidate pairs of person accounts and their class and label, before decisions.
     columns:
       - name: pair_key
         data_tests: [unique, not_null]
@@ -66,12 +66,12 @@ models:
               arguments:
                 values: ["R1_doc", "R2_email", "R3_phone", "doc_conflict", "W1_shared_email", "W2_shared_phone", "W4_shared_doc", "W3_same_name_postal"]
   - name: int_pair_decisions
-    description: Most recent reviewer decision per pair (SPEC 6.7).
+    description: Most recent reviewer decision per pair.
     columns:
       - name: pair_key
         data_tests: [unique, not_null]
   - name: int_effective_links
-    description: Auto pairs without keep_apart plus pairs with a merge decision (SPEC 6.7).
+    description: Auto pairs without keep_apart plus pairs with a merge decision.
     columns:
       - name: pair_key
         data_tests: [unique, not_null]

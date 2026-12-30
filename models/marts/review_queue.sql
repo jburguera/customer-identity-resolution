@@ -1,4 +1,4 @@
--- SPEC 6.7: pairs a person has to look at. Review pairs with no decision yet whose two
+-- Pairs a person has to look at. Review pairs with no decision yet whose two
 -- accounts are not already in the same group. Both accounts' data side by side.
 select
     c.pair_key,

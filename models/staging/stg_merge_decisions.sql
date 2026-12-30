@@ -1,4 +1,4 @@
--- Reviewer decisions of the snapshot being built only (SPEC 6.5): each extract is the full list.
+-- Reviewer decisions of the snapshot being built only: each extract is the full list.
 -- Pairs are stored with the smaller account_key first, so (a, b) and (b, a) are the same pair.
 with decisions as (
     select

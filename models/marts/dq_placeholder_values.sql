@@ -1,4 +1,4 @@
--- SPEC 6.4: values that must never be used to join accounts.
+-- Values that must never be used to join accounts.
 -- A value is a placeholder if it is in the placeholder_values list, or if more than
 -- 3 person accounts use it and at least two of them have incompatible names
 -- (the frequency guard catches junk nobody listed, such as 099999999).

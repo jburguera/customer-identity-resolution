@@ -73,5 +73,5 @@ La cuenta más antigua del grupo es el ancla, y de ella sale el `person_id`. Si 
 | `make build SNAPSHOT=<fecha>` | Construye y prueba una foto (sin fecha, la última) |
 | `make stability` | Construye las dos fotos y compara los identificadores |
 | `make results` | Escribe `docs/results.md` y las cifras de los README |
-| `make all` | Datos, las dos fotos, estabilidad y resultados, de principio a fin |
+| `make all` | Datos y sus tests, las dos fotos, estabilidad y resultados, de principio a fin |
 | `make clean` | Borra el entorno y lo construido |

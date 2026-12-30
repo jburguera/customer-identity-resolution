@@ -1,4 +1,4 @@
--- SPEC 6.8: which person each person account belongs to. The groups come from
+-- Which person each person account belongs to. The groups come from
 -- int_account_groups (effective links, chains included); here each group gets its anchor,
 -- the oldest account (ties: smallest source_system, account_id), and the anchor gives the id.
 with grouped as (

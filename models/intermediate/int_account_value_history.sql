@@ -1,4 +1,4 @@
--- SPEC 6.5: every normalized email, phone and document a person account has had,
+-- Every normalized email, phone and document a person account has had,
 -- with the first and last snapshot it was seen in. Rules match against any of them,
 -- so a changed email does not split what was already joined.
 with values_seen as (

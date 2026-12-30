@@ -19,16 +19,18 @@ Se cuenta en pares de cuentas: un par es real si las dos cuentas son de la misma
 
 ## Pares por escenario
 
-| Escenario | F1 reales | F1 encontrados | F2 reales | F2 encontrados |
-|---|---|---|---|---|
-| S0 | 0 | 0 | 60 | 60 |
-| S1 | 400 | 400 | 400 | 400 |
-| S2 | 200 | 200 | 200 | 200 |
-| S3 | 150 | 150 | 150 | 150 |
-| S4 | 120 | 120 | 120 | 120 |
-| S5 | 180 | 180 | 180 | 180 |
-| S8 | 50 | 0 | 50 | 40 |
-| S11 | 10 | 0 | 30 | 30 |
+| Escenario | Qué pasa | Foto 1: reales | Foto 1: encontrados | Foto 2: reales | Foto 2: encontrados |
+|---|---|---|---|---|---|
+| S0 | Una sola cuenta en la primera foto; en la segunda, 60 personas abren otra | 0 | 0 | 60 | 60 |
+| S1 | Mismo correo en la tienda online y en la física | 400 | 400 | 400 | 400 |
+| S2 | Mismo correo escrito de otra forma, tienda online y facturación | 200 | 200 | 200 | 200 |
+| S3 | Mismo documento, tienda física y facturación | 150 | 150 | 150 | 150 |
+| S4 | Mismo teléfono en otro formato, tienda online y física | 120 | 120 | 120 | 120 |
+| S5 | Cadena de tres cuentas: la 1 y la 2 comparten correo; la 2 y la 3, documento | 180 | 180 | 180 | 180 |
+| S8 | Solo coinciden nombre y código postal: necesitan que una persona decida | 50 | 0 | 50 | 40 |
+| S11 | Nada en común hasta que una tercera cuenta las conecta | 10 | 0 | 30 | 30 |
+
+Los demás escenarios son trampas: personas distintas que comparten correo (S6), teléfono (S6b), nombre y código postal (S7) o nombre y correo (S12 y S13). No tienen pares reales, así que no salen en la tabla. Las uniones falsas de la foto 1 son las de S12.
 
 ## Estabilidad del identificador de 2026-05-31 a 2026-06-07
 
@@ -36,12 +38,12 @@ Se cuenta en pares de cuentas: un par es real si las dos cuentas son de la misma
 |---|---|
 | Cuentas de persona de la primera foto | 3540 |
 | Cuentas con el identificador cambiado | 55 |
-| · por una decisión `merge` | 40 |
-| · por una cuenta nueva que une dos grupos | 10 |
-| · por una decisión `keep_apart` | 5 |
-| · sin explicar | 0 |
+| De ellas, por una decisión `merge` | 40 |
+| De ellas, por una cuenta nueva que une dos grupos | 10 |
+| De ellas, por una decisión `keep_apart` | 5 |
+| De ellas, sin explicar | 0 |
 | Identificadores emitidos en la primera foto | 2545 |
-| · que resuelven a uno vigente | 2545 |
+| De ellos, los que llevan a uno vigente | 2545 |
 | Cuentas cuyo identificador habría cambiado si saliera del correo | 80 |
 
 ## Qué cambia en el negocio al unir cuentas
@@ -57,7 +59,7 @@ Se cuenta en pares de cuentas: un par es real si las dos cuentas son de la misma
 
 Cada cifra real se compara con la esperada en cada build; si una no cuadra, el build falla.
 
-| Cifra | F1 esperado | F1 obtenido | F2 esperado | F2 obtenido | Cuadra |
+| Cifra | Foto 1: esperado | Foto 1: obtenido | Foto 2: esperado | Foto 2: obtenido | Cuadra |
 |---|---|---|---|---|---|
 | raw_accounts_total | 3615 | 3615 | 3835 | 3835 | sí |
 | person_accounts | 3540 | 3540 | 3760 | 3760 | sí |

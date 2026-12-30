@@ -1,4 +1,4 @@
--- SPEC 7: fct_sales must add up to the raw files to the cent, and keep every row.
+-- fct_sales must add up to the raw files to the cent, and keep every row.
 with raw_sales as (
     select 'webshop' as source_system, count(*) as n, sum(cast(total_eur as decimal(12, 2))) as total_eur
     from {{ source('raw', 'webshop_orders') }}

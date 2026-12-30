@@ -1,4 +1,4 @@
-"""Safety rules of SPEC 5.1 and "accounts share exactly what the scenario says" (5.3, 5.5)."""
+"""Values are safe to publish, and accounts share exactly what their scenario says."""
 
 import re
 from collections import Counter, defaultdict

@@ -1,4 +1,4 @@
-"""Reviewer decisions (SPEC 5.5) and sales (SPEC 5.6)."""
+"""Reviewer decisions and sales."""
 
 from collections import Counter
 from decimal import Decimal

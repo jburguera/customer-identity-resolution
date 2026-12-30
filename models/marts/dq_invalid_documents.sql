@@ -1,4 +1,4 @@
--- Person accounts whose document is filled in but fails validation (SPEC 6.2).
+-- Person accounts whose document is filled in but fails validation.
 -- They are never used to join accounts.
 select
     account_key,

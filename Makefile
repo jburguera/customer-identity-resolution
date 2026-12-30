@@ -40,9 +40,10 @@ stability: $(DBT)
 results:
 	$(PYTHON) scripts/write_results.py
 
-# Everything from scratch: data, both snapshots, stability and the results page
+# Everything from scratch: data and its tests, both snapshots, stability and the results page
 all: $(DBT)
 	$(MAKE) data
+	$(MAKE) test-gen
 	$(MAKE) stability
 	$(MAKE) results
 

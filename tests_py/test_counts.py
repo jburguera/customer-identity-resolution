@@ -1,4 +1,4 @@
-"""Exact counts from SPEC 5.2 to 5.6, per file and per scenario."""
+"""Exact counts, per file and per scenario."""
 
 from collections import Counter, defaultdict
 

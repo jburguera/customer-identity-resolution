@@ -1,4 +1,4 @@
--- SPEC 6.7: effective links = auto pairs without keep_apart + pairs with a merge decision
+-- Effective links = auto pairs without keep_apart + pairs with a merge decision
 select
     c.pair_key,
     c.account_key_a,

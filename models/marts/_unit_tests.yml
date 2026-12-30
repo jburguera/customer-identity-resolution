@@ -1,6 +1,6 @@
 version: 2
 
-# Hand-written toy data for the "already in the same person" filter of SPEC 6.7,
+# Hand-written toy data for the "already in the same person" filter of review_queue,
 # which the synthetic snapshots never exercise. Story:
 #   webshop:1 -- email --> pos:1 -- doc --> erp:C1   (two auto links, a chain)
 #   webshop:1 and erp:C1 also share name and postal code -> a W3 review pair

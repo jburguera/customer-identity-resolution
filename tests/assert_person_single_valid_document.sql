@@ -1,5 +1,5 @@
 {{ config(severity='warn') }}
--- SPEC 6.8 (warning): a person with two different valid, non-placeholder documents
+-- Warning only: a person with two different valid, non-placeholder documents
 -- probably joins two real people. Zero rows expected.
 select b.person_id, count(distinct a.doc_norm) as documents
 from {{ ref('bridge_account_person') }} as b

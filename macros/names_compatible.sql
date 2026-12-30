@@ -1,4 +1,4 @@
-{# SPEC 6.3. Two normalized names are compatible when
+{# Two normalized names are compatible when
    1) their first words match, and
    2) some other word of one matches some other word of the other.
    Two words match when jaro_winkler_similarity >= 0.93 (absorbs a swapped letter). #}

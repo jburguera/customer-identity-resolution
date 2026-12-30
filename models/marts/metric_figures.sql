@@ -1,5 +1,5 @@
 -- The real figures of the snapshot just built, one row per metric.
--- A test compares them with the expected_figures seed (SPEC 8).
+-- A test compares them with the expected_figures seed.
 with accounts as (
     select * from {{ ref('int_accounts') }}
 ),
@@ -35,7 +35,7 @@ figures as (
         group by account_key
         having count(*) >= 2
     )
-    -- B3: auto pairs before decisions, decisions read, and pending review pairs
+    -- Auto pairs before decisions, decisions read, and pending review pairs
     union all select 'pairs_auto_total', count(*) filter (where pair_class = 'auto') from {{ ref('int_candidate_pairs') }}
     union all select 'pairs_auto_r1_doc', count(*) filter (where rule_label = 'R1_doc') from {{ ref('int_candidate_pairs') }}
     union all select 'pairs_auto_r2_email', count(*) filter (where rule_label = 'R2_email') from {{ ref('int_candidate_pairs') }}
@@ -49,7 +49,7 @@ figures as (
     union all select 'review_queue_w3_same_name_postal', count(*) filter (where reason = 'W3_same_name_postal') from {{ ref('review_queue') }}
     union all select 'review_queue_w4_shared_doc', count(*) filter (where reason = 'W4_shared_doc') from {{ ref('review_queue') }}
     union all select 'review_queue_doc_conflict', count(*) filter (where reason = 'doc_conflict') from {{ ref('review_queue') }}
-    -- B4: persons, links and sales
+    -- Persons, links and sales
     union all select 'effective_links', count(*) from {{ ref('identity_links') }}
     union all select 'persons_resolved', count(*) from {{ ref('dim_person') }}
     union all select 'persons_multi_account', count(*) filter (where account_count >= 2) from {{ ref('dim_person') }}
@@ -58,7 +58,7 @@ figures as (
     union all select 'sales_webshop', count(*) filter (where source_system = 'webshop') from {{ ref('fct_sales') }}
     union all select 'sales_pos', count(*) filter (where source_system = 'pos') from {{ ref('fct_sales') }}
     union all select 'sales_without_person', count(*) filter (where person_id is null) from {{ ref('fct_sales') }}
-    -- B5: hits against the ground truth (computed in models/eval, the only place that reads it)
+    -- Hits against the ground truth (computed in models/eval, the only place that reads it)
     union all select 'true_persons', true_persons from {{ ref('eval_pair_metrics') }}
     union all select 'eval_true_pairs', true_pairs from {{ ref('eval_pair_metrics') }}
     union all select 'eval_predicted_pairs', predicted_pairs from {{ ref('eval_pair_metrics') }}

@@ -1,4 +1,4 @@
-{# Normalization rules of SPEC 6.2. Each macro returns NULL when nothing usable is left. #}
+{# Normalization rules. Each macro returns NULL when nothing usable is left. #}
 
 {# Lower case, no spaces; provider rules (dots, +suffix) come from the
    email_provider_rules seed so they are data, not code. #}

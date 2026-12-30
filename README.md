@@ -4,6 +4,12 @@
 
 > **Aviso:** todos los datos de este repositorio son sintéticos, generados por el propio proyecto con una semilla fija. No contiene datos de personas ni empresas reales. "Ciclos Ejemplo" es una empresa inventada.
 
+**Qué hace:** reconoce qué cuentas de tres sistemas distintos son de la misma persona, las une en una sola ficha y mide cuánto acierta.
+
+**Tecnologías:** Python, dbt, DuckDB, SQL, pytest y GitHub Actions.
+
+**Qué demuestra:** modelado de datos por capas con dbt, resolución de identidades con reglas explicables, revisión humana de los casos dudosos, y más de 150 comprobaciones automáticas (dbt y pytest) en cada ejecución.
+
 ## El problema
 
 Ciclos Ejemplo vende bicicletas por tres vías: una tienda online, tiendas físicas con taller y un programa de facturación. Cada sistema guarda a sus clientes por su cuenta, así que la misma persona aparece varias veces: con otro correo, con el teléfono escrito de otra forma o con el nombre a medias. Sin unir esas cuentas, el negocio cuenta más clientes de los que tiene y no sabe quién compra de verdad.
@@ -20,7 +26,7 @@ Este proyecto une las cuentas de una misma persona con dbt y DuckDB, en un port�
 
 ```mermaid
 flowchart LR
-    raw["CSV por foto<br/>tienda online · tiendas · facturación"] --> stg["Lectura y<br/>normalización"]
+    raw["CSV por foto<br/>tienda online, tiendas, facturación"] --> stg["Lectura y<br/>normalización"]
     stg --> hist["Historial de valores<br/>y valores comodín"]
     hist --> pairs["Pares candidatos"]
     pairs --> rules{"Reglas"}
@@ -30,11 +36,11 @@ flowchart LR
     dec --> links["Enlaces efectivos"]
     auto --> links
     links --> groups["Grupos de cuentas<br/>y person_id"]
-    groups --> out["Ficha de persona · ventas<br/>redirecciones · impacto"]
+    groups --> out["Ficha de persona, ventas,<br/>redirecciones, impacto"]
     groups --> eval["Evaluación contra<br/>la verdad de fondo"]
 ```
 
-La explicación pieza a pieza está en [docs/como_funciona.md](docs/como_funciona.md) y el porqué de cada decisión en [docs/decisions.md](docs/decisions.md).
+Una *foto* es una copia completa de los tres sistemas en una fecha. La explicación pieza a pieza está en [docs/como_funciona.md](docs/como_funciona.md) y el porqué de cada decisión en [docs/decisions.md](docs/decisions.md).
 
 ## Cómo ejecutarlo
 
@@ -65,6 +71,22 @@ De una foto a otra cambian de identificador 55 de 3540 cuentas, todas por una ca
 
 Detalle completo en [docs/results.md](docs/results.md).
 <!-- results:end -->
+
+Cómo leerlo:
+
+- **Precisión** es, de lo que se une, cuánto es correcto. **Cobertura** es, de lo que habría que unir, cuánto se encuentra.
+- En la primera foto faltan 60 pares: 50 solo comparten nombre y código postal, así que van a revisión, y 10 no tienen todavía nada en común. Las 5 uniones falsas son padres e hijos con el mismo nombre y correo.
+- La segunda foto mejora porque ya incluye 120 decisiones de revisión, **que en estos datos siempre son correctas**. Con personas reales no se debe esperar un 100 %.
+
+## Los tres proyectos
+
+Forman una serie sobre la misma empresa inventada, Ciclos Ejemplo. Cada uno trae sus propios datos sintéticos y funciona solo, sin necesitar a los otros.
+
+| | Proyecto | Qué hace |
+|---|---|---|
+| 1 | **customer-identity-resolution** (este proyecto) | Une las cuentas repetidas y crea una ficha por persona |
+| 2 | [warehouse-writeback](https://github.com/jburguera/warehouse-writeback) | Devuelve los datos corregidos a los sistemas de origen |
+| 3 | [customer-360-page](https://github.com/jburguera/customer-360-page) | Enseña la ficha de cada cliente, si los datos de la noche son fiables |
 
 ## Límites
 

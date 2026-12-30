@@ -127,7 +127,7 @@ models:
                 values: ["R1_doc", "R2_email", "R3_phone", "doc_conflict", "W1_shared_email", "W2_shared_phone", "W4_shared_doc", "W3_same_name_postal", "manual_merge"]
 
   - name: dim_person
-    description: One row per person, golden record with the source of each field (SPEC 6.9).
+    description: One row per person, the golden record with the source of each field.
     columns:
       - name: person_id
         data_tests: [unique, not_null]

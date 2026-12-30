@@ -1,4 +1,4 @@
--- SPEC 6.6: pairs of person accounts worth looking at, and what the machine does with each.
+-- Pairs of person accounts worth looking at, and what the machine does with each.
 -- A pair is a candidate if it shares a usable email, phone or document from the value history
 -- (valid and not a placeholder), or has today the same full name and postal code.
 with usable_values as (
@@ -75,7 +75,7 @@ flagged as (
 ),
 
 classified as (
-    -- first rule that applies wins (SPEC 6.6 table, in order)
+    -- first rule that applies wins
     select
         *,
         case

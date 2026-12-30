@@ -2,16 +2,16 @@ version: 2
 
 seeds:
   - name: email_provider_rules
-    description: Email domains where dots in the local part are ignored and the +suffix is cut (SPEC 6.2).
+    description: Email domains where dots in the local part are ignored and the +suffix is cut.
   - name: placeholder_values
-    description: Known placeholder values, already normalized (SPEC 6.4).
+    description: Known placeholder values, already normalized.
   - name: excluded_accounts
     description: Test and internal accounts left out of identity resolution.
     data_tests:
       - unique:
           column_name: "source_system || ':' || account_id"
   - name: expected_figures
-    description: Figures each snapshot must produce, copied from SPEC 8.
+    description: Figures each snapshot must produce, worked out from the scenario counts.
     data_tests:
       - unique:
           column_name: "snapshot_date || '|' || metric"

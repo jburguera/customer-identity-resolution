@@ -1,4 +1,4 @@
--- The eleven cases of SPEC 6.3. Returns the pairs whose result differs from the expected one.
+-- Eleven name pairs worked out by hand. Returns the pairs whose result differs from the expected one.
 with cases (name_a, name_b, expected) as (
     values
         ('Ana Ruiz Ortega', 'ANA  RUIZ', true),

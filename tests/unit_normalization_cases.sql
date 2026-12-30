@@ -1,4 +1,4 @@
--- Mandatory cases of SPEC 6.2. Returns the cases whose result differs from the expected one.
+-- Normalization cases worked out by hand. Returns the cases whose result differs from the expected one.
 with cases (kind, input, expected, expected_valid) as (
     values
         ('email', '  Ana.Ruiz+bici@Correo-G.example ', 'anaruiz@correo-g.example', null),

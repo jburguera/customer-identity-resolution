@@ -1,4 +1,4 @@
--- SPEC 6.9: one row per person, the golden record. Each field comes from the first source
+-- One row per person, the golden record. Each field comes from the first source
 -- in its priority list that has a current, valid, non-placeholder value; within a source,
 -- the most recently created account. Each field carries the source it came from.
 with accounts as (

@@ -1,4 +1,4 @@
-"""Compare the person ids of the first and the last snapshot (SPEC 8, stability).
+"""Compare the person ids of the first and the last snapshot.
 
 Reads build/results.duckdb (filled by keep_snapshot.py), writes the table `stability`
 there and prints it. Fails if an account changed id for no known reason, or if an id

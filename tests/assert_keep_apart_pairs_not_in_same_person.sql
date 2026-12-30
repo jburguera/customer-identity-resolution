@@ -1,4 +1,4 @@
--- SPEC 6.8: a pair a reviewer said to keep apart must never end up in the same person
+-- A pair a reviewer said to keep apart must never end up in the same person
 -- (it could still happen through a chain of other links). Zero rows expected.
 select d.pair_key, ba.person_id
 from {{ ref('int_pair_decisions') }} as d

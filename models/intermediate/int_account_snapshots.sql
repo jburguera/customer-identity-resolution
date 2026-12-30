@@ -1,5 +1,5 @@
 -- One row per account and snapshot (up to snapshot_date), the three systems in one shape,
--- with contact values normalized (SPEC 6.2). Raw values are kept next to them for data quality.
+-- with contact values normalized. Raw values are kept next to them for data quality.
 with unioned as (
     select
         snapshot_date, source_system, account_id,

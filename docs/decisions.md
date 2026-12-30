@@ -51,6 +51,7 @@ Qué dominios ignoran los puntos del correo (`email_provider_rules`), qué valor
 - **Deshacer una unión no devuelve el identificador antiguo a la otra cuenta.** El identificador se queda con la cuenta ancla; quien lo tuviera guardado para la otra cuenta debe volver a buscar por cuenta.
 - **Si la cuenta ancla desaparece** de los sistemas, el grupo elige otra ancla y el identificador cambia; el antiguo ya no se puede resolver.
 - **Unir por un dato compartido puede fallar** cuando dos personas comparten correo y nombre (padre e hijo con el mismo nombre). Sin documento que los distinga, se unen y hace falta una decisión `keep_apart`.
+- **Un `keep_apart` puede no bastar** si las dos cuentas siguen unidas a través de una tercera. Un test lo detecta y para el build, pero hay que separar también ese otro enlace.
 - **Lo que solo comparte nombre y código postal nunca se une solo**: depende de que alguien revise la cola.
 - **La compatibilidad de nombres** compara palabra a palabra con un umbral de parecido. Está pensada para nombre de pila y apellidos; otros formatos de nombre necesitarían otra regla.
 - **Todo se reconstruye en cada ejecución.** Para estos volúmenes tarda segundos; con millones de cuentas habría que limitar los pares candidatos y construir por partes.
